@@ -2,6 +2,10 @@
 
 import { redirect } from "next/navigation"
 import Stripe from "stripe"
+import { connectTodatabase } from "../database/mongoose";
+import Transaction from "../database/models/transaction.model";
+import { updateCredits } from "./user.actions";
+import { handleError } from "../utils";
 
 export async function checkoutCredits(transaction: CheckoutTransactionParams){
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
@@ -37,4 +41,19 @@ export async function checkoutCredits(transaction: CheckoutTransactionParams){
     redirect(session.url);
 }
 
-export async function createTransactions(transaction: Checkout)
+export async function createTransactions(transaction: CreateTransactionParams){
+    try{
+        await connectTodatabase();
+
+        const newTransaction = await Transaction.create({
+            ...transaction, buyer: transaction.buyerId
+        })
+
+        await updateCredits(transaction.buyerId, transaction.credits);
+
+        return JSON.parse(JSON.stringify(newTransaction))
+
+    }catch(error){
+        handleError(error)
+    }
+}
