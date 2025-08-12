@@ -32,8 +32,8 @@ export async function checkoutCredits(transaction: CheckoutTransactionParams){
         },
         mode:'payment',
         success_url:`${process.env.NEXT_PUBLIC_SERVER_URL}/profile`,
-        cancle_url:`${process.env.NEXT_PUBLIC_SERVER_URL}/`,
-    })
+        cancel_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/`,
+    }) 
 
     if (!session.url) {
         throw new Error("Failed to create checkout session URL");
