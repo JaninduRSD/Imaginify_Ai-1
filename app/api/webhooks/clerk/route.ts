@@ -70,7 +70,7 @@ export async function POST(req: Request) {
       photo: image_url,
     };
 
-    const newUser = await CreateUser(user);
+    const newUser = await createUser(user);
 
     // Set public metadata
     if (newUser) {
@@ -104,7 +104,7 @@ export async function POST(req: Request) {
   if (eventType === "user.deleted") {
     const { id } = evt.data;
 
-    const deletedUser = await DeleteUser(id!);
+    const deletedUser = await deleteUser(id!);
 
     return NextResponse.json({ message: "OK", user: deletedUser });
   }
