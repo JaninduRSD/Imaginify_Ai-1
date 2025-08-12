@@ -190,7 +190,7 @@ export const Collection = ({
           {images.map((image) => (
             <Card image={image} key={String(image._id)} />
           ))}
-        </ul>
+        </ul> 
       ) : (
         <div className="collection-empty">
           <p className="p-20-semibold">Empty List</p>
