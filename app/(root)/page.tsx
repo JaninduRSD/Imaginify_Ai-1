@@ -14,7 +14,7 @@ const Home = async({searchParams}: SearchParamProps) => {
     <>
     <section className='home'>
       <h1 className='home-heading'>
-        asdfghjkluioingioetn
+      Transform Your Photos with AI Magic
       </h1>
       <ul className='flex-center lg:gap-20 gap-10'>
         {navLinks.slice(1,5).map((link)=>(
@@ -37,7 +37,7 @@ const Home = async({searchParams}: SearchParamProps) => {
 
     <section>
       <Collection
-      hasSearch= {true}
+      hasSearch= {true} 
       images={images?.data}
       totalPages={images?.totalPage}
       page={page} />
